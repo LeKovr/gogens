@@ -15,40 +15,17 @@ Docker image with a set of golang generators for protobuf-based projects
 
 ## Generators
 
-### Packages used via [buf.build](https://buf.build/)
-
 * [protobuf](https://google.golang.org/protobuf)
-* [google grpc](https://google.golang.org/grpc)
+* [natsrpc](https://github.com/LeKovr/natsrpc)
 * [protoc-gen-doc](https://github.com/pseudomuto/protoc-gen-doc)
-* protoc-gen-grpc-gateway and protoc-gen-openapiv2 from [grpc-gateway](https://github.com/grpc-ecosystem/grpc-gateway)
-
-
-* [protoc-gen-grpc-gateway-ts](https://github.com/grpc-ecosystem/protoc-gen-grpc-gateway-ts)
+* [mockgen](https://go.uber.org/mock/mockgen)
+* [protoc-gen-gohttp](https://github.com/nametake/protoc-gen-gohttp)
 * [protoc-gen-validate](https://github.com/envoyproxy/protoc-gen-validate)
-
-### non protoc generators
-
+* [protoc-gen-openapi](https://github.com/google/gnostic)
 * [gowrap](https://github.com/hexdigest/gowrap)
 * [esbuild](https://github.com/evanw/esbuild)
 
 ## Usage
-
-### buf.gen.yaml example
-
-See [here](https://github.com/LeKovr/hocon/blob/main/buf.gen.yaml)
-
-### Fetch buf.lock from gogens image
-
-```
-id=$$(docker create ghcr.io/apisite/gogens) ; \
-docker cp $id:/app/buf.lock buf.lock ; \
-docker rm -v $id
-```
-
-
-### Generate GRPC code
-
-For ./proto/service.proto run command
 
 ```
 docker run --rm  -v `pwd`:/mnt/pwd -w /mnt/pwd ghcr.io/apisite/gogens:latest generate --template buf.gen.yaml --path proto
@@ -82,4 +59,3 @@ Result:
 
 * https://github.com/higebu/docker-protoc-go
 * https://github.com/TheThingsIndustries/docker-protobuf
-* https://github.com/eugene-bert/docker-buf
