@@ -28,32 +28,16 @@ Docker image with a set of golang generators for protobuf-based projects
 ## Usage
 
 ```
-docker run --rm  -v `pwd`:/mnt/pwd -w /mnt/pwd ghcr.io/apisite/gogens:latest generate --template buf.gen.yaml --path proto
+cd api
+make
 ```
 Result:
 
-* proto/README.md - markdown docs for .proto
-* zgen/go/proto - golang code
-** service_grpc.pb.go - gRPC service
+* api/API.md - markdown docs for .proto
+* zgen/ - golang code
 ** service.pb.go
-** service.pb.gw.go - JSON service
 ** service.pb.validate.go - API validator
-* zgen/ts - typescript code
-** proto/service.pb.ts - TS client
-** fetch.pb.ts - fetch lib
 
-### Generate JS client
-
-For generated zgen/ts files run
-
-```
-docker run --rm  -v `pwd`:/mnt/pwd -w /mnt/pwd --entrypoint /go/bin/esbuild ghcr.io/apisite/gogens:latest  \
-  zgen/ts/proto/service.pb.ts --bundle --outfile=/mnt/pwd/static/js/api.js --global-name=AppAPI
-```
-
-Result:
-
-* static/js/api.js - service JS client for use in browser
 
 ## Thanks
 
