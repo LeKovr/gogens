@@ -1,5 +1,6 @@
+DOCKER_IMAGE ?= gogens
+DOCKER_TAG   ?= latest
 
-GENS_IMG ?= gogens
-
-docker:
-	docker build --tag $(GENS_IMG) .
+build:
+	docker buildx build --platform linux/amd64,linux/arm64 \
+		--tag $(DOCKER_IMAGE):$(DOCKER_TAG) .
