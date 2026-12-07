@@ -41,13 +41,12 @@ Docker image with a set of golang generators for protobuf-based projects
 cd api
 make
 ```
-Result:
 
-* api/API.md - markdown docs for .proto
-* zgen/ - golang code
-** service.pb.go
-** service.pb.validate.go - API validator
+Результат:
 
+* `proto/README.md` - markdown docs for .proto
+* `zgen/` - сгенерированный Go/TS-код
+* `static/html/js/service.swagger.json` - OpenAPI spec
 
 ## Thanks
 
