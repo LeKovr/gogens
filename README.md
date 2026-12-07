@@ -16,6 +16,10 @@ Docker image with a set of golang generators for protobuf-based projects
 ## Generators
 
 * [protobuf](https://google.golang.org/protobuf)
+* [protoc-gen-go-grpc](https://google.golang.org/grpc/cmd/protoc-gen-go-grpc)
+* [grpc-gateway](https://github.com/grpc-ecosystem/grpc-gateway/v2)
+* [grpc-gateway-ts](https://github.com/grpc-ecosystem/protoc-gen-grpc-gateway-ts)
+* [protoc-gen-openapiv2](https://github.com/grpc-ecosystem/grpc-gateway/v2)
 * [natsrpc](https://github.com/LeKovr/natsrpc)
 * [protoc-gen-doc](https://github.com/pseudomuto/protoc-gen-doc)
 * [mockgen](https://go.uber.org/mock/mockgen)
@@ -24,6 +28,12 @@ Docker image with a set of golang generators for protobuf-based projects
 * [protoc-gen-openapi](https://github.com/google/gnostic)
 * [gowrap](https://github.com/hexdigest/gowrap)
 * [esbuild](https://github.com/evanw/esbuild)
+
+## Imports
+
+Все `.proto`-файлы (google/protobuf, google/api, natsrpc, openapiv3) поставляются через `protobuf.mod`
+проекта. Папка `include` удалена из образа — она больше не нужна, `easyp` v1 разрешает импорты
+из зависимостей манифеста, а `apk protobuf` даёт базовые `google/protobuf/*.proto`.
 
 ## Usage
 
