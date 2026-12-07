@@ -24,7 +24,6 @@ Docker image with a set of golang generators for protobuf-based projects
 * [protoc-gen-doc](https://github.com/pseudomuto/protoc-gen-doc)
 * [mockgen](https://go.uber.org/mock/mockgen)
 * [protoc-gen-gohttp](https://github.com/nametake/protoc-gen-gohttp)
-
 * [protoc-gen-openapi](https://github.com/google/gnostic)
 * [gomarkdoc](https://github.com/princjef/gomarkdoc)
 * [gowrap](https://github.com/hexdigest/gowrap)
