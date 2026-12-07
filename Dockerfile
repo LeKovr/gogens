@@ -33,10 +33,6 @@ RUN go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway
     go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2@v2.27.3 && \
     go install github.com/grpc-ecosystem/protoc-gen-grpc-gateway-ts@v1.1.2
 
-LABEL org.opencontainers.image.url="https://gitflic.ru/project/dcape/gogens" \
-      org.opencontainers.image.title="gogens" \
-      org.opencontainers.image.description="golang + генераторы кода"
-
 USER nonroot
 
 FROM ghcr.io/dopos/docker-alpine:v3.24.4
@@ -49,3 +45,7 @@ COPY --from=golang /go/bin /go/bin
 COPY template.tmpl .
 
 ENV PATH="/go/bin:${PATH}"
+
+LABEL org.opencontainers.image.url="https://github.com/LeKovr/gogens" \
+      org.opencontainers.image.title="gogens" \
+      org.opencontainers.image.description="golang code generators"
